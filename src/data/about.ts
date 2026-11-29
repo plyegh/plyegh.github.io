@@ -48,6 +48,7 @@ export const ABOUT: Section[] = [
       { name: 'HITCON CTF 2026', detail: '팀 참가 · 16위', date: '2026.10', rank: 16 },
       { name: '2026 KISA ACDC', detail: '팀 참가', date: '2026.10' },
       { name: 'h4ckc0n CTF 2026', detail: '팀 참가 · 10위', date: '2026.11', rank: 10 },
+      { name: 'N0v4CTF 2026', detail: '팀 참가 · 1위 (269팀)', date: '2026.11', rank: 1 },
     ],
   },
   {
