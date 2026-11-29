@@ -59,4 +59,5 @@ export const TIMELINE: TimelineEntry[] = [
   { id: 'kucis-osint', date: '2026-11-08', title: '2026 KUCIS OSINT 동아리 대항전', detail: 'KUCIS 소속 동아리 대상 온라인 OSINT 대항전 진행', kind: 'activity' },
   { id: 'h4ckc0n', date: '2026-11-15', end: '2026-11-16', title: 'h4ckc0n CTF 2026', detail: '팀 참가 · 10위', kind: 'ctf', rank: 10 },
   { id: 'owasp-booth', date: '2026-11-28', title: 'OWASP 부스 운영', detail: 'KUCIS 대표진 팀', kind: 'activity' },
+  { id: 'n0v4ctf', date: '2026-11-28', end: '2026-11-29', title: 'N0v4CTF 2026', detail: '나이츠 프론티어 연합팀 CaffeineAddiction · 269팀 중 1위', kind: 'ctf', rank: 1 },
 ];
