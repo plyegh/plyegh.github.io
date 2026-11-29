@@ -123,6 +123,9 @@ html.js .tl-years:not(.show-all) .tl-year-head { display: none; }
 .tl-proofs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .tl-left .tl-proofs { justify-content: flex-end; }
 .tl-thumb { width: 64px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg-3); cursor: zoom-in; transition: border-color .15s, transform .15s; }
-.tl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tl-thumb img, .tl-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+/* clip proofs: a play mark over the thumbnail */
+.tl-thumb.is-clip { position: relative; }
+.tl-thumb.is-clip::after { content: ""; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .tl-thumb:hover, .tl-thumb:focus-visible { border-color: var(--c, var(--accent)); transform: translateY(-1px); outline: none; }
 @media (max-width: 860px) { .tl-left .tl-proofs { justify-content: flex-start; } }
