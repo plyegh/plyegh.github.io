@@ -67,6 +67,8 @@
 .proof-dlg::backdrop { background: rgba(4, 8, 16, .88); backdrop-filter: blur(4px); }
 .proof-dlg figure { margin: 0; display: grid; gap: 12px; justify-items: center; max-width: 100%; max-height: 100%; }
 .proof-dlg img { max-width: min(1100px, 100%); max-height: calc(100vh - 150px); object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #fff; }
+.proof-dlg video { max-width: min(1100px, 100%); max-height: calc(100vh - 150px); border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); background: #000; }
+.proof-dlg [hidden] { display: none; }
 .proof-dlg figcaption { display: flex; gap: 12px; align-items: baseline; font-size: .92rem; text-align: center; }
 .proof-dlg .idx { font: .8rem var(--mono); color: #8A9AB5; }
 .pd-btn { position: fixed; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .16); border-radius: 50%; background: rgba(15, 22, 38, .8); cursor: pointer; transition: border-color .15s; }
