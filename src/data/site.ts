@@ -74,12 +74,13 @@ export const GISCUS = {
 // label: how the category is shown on cards, the /posts menu, the tree and breadcrumbs.
 // ko: the name shown on the /public site.
 // personalOnly: its posts live on /personal instead of /public (things made for fun).
+// hideFromAll: its posts stay out of the /public home ("전체") list and show only on the category's own page.
 export const CATEGORIES = [
   { slug: 'dev', label: 'dev', name: 'Development', ko: '개발' },
   { slug: 'ctf-wargame', label: 'ctf&wargame', name: 'CTF / Wargame', ko: 'CTF · 워게임' },
   { slug: 'bug-bounty', label: 'bug-bounty', name: 'Bug Bounty', ko: '버그바운티' },
   { slug: 'blog-docs', label: 'blog&docs', name: 'Blog / Tech Docs', ko: '기술 문서' },
-  { slug: 'study', label: 'study', name: 'Study Notes', ko: '개인 공부' },
+  { slug: 'study', label: 'study', name: 'Study Notes', ko: '개인 공부', hideFromAll: true },
   { slug: 'paper-conf', label: 'paper&conf', name: 'Papers / Conferences', ko: '논문 · 컨퍼런스' },
   { slug: 'contest-cert', label: 'contest&cert', name: 'Contests / Certifications', ko: '공모전 · 자격증' },
   { slug: 'playground', label: 'playground', name: 'Playground', ko: 'Playground', personalOnly: true },
@@ -89,6 +90,8 @@ export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
 export const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug) as CategorySlug[];
 export const categoryKo = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.ko ?? slug;
 export const isPublicCategory = (slug: string) => !CATEGORIES.some((c) => c.slug === slug && 'personalOnly' in c && c.personalOnly);
+/** Whether the category's posts appear in the /public home ("전체") list. */
+export const inAllList = (slug: string) => !CATEGORIES.some((c) => c.slug === slug && 'hideFromAll' in c && c.hideFromAll);
 /** Categories of the /personal site. */
 export const PERSONAL_CATEGORIES = CATEGORIES.filter((c) => !isPublicCategory(c.slug));
 export const categoryLabel = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;

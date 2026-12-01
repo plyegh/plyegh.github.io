@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { CATEGORY_SLUGS, PERSONAL, PUBLIC, isPublicCategory, type CategorySlug } from '../data/site';
+import { CATEGORY_SLUGS, PERSONAL, PUBLIC, inAllList, isPublicCategory, type CategorySlug } from '../data/site';
 
 /** `url` is the post's page: under /public, or under /personal for personal-only categories. */
 export type Post = CollectionEntry<'posts'> & { category: CategorySlug; slug: string; url: string };
@@ -25,6 +25,8 @@ export async function getPosts(): Promise<Post[]> {
 
 /** Posts of the /public site: everything except personal-only categories. */
 export const getPublicPosts = async () => (await getPosts()).filter((p) => isPublicCategory(p.category));
+/** Posts of the /public home ("전체") list: leaves out `hideFromAll` categories (study). */
+export const allListPosts = (posts: Post[]) => posts.filter((p) => inAllList(p.category));
 /** Posts of the /personal site: personal-only categories (playground). */
 export const getPersonalPosts = async () => (await getPosts()).filter((p) => !isPublicCategory(p.category));
 
