@@ -23,9 +23,6 @@ Packet Tracer는 NetAcad에 로그인해야 받을 수 있다. 로그인한 뒤 
 ![Mac에 설치한 Packet Tracer 9.0.1](./01-packet-tracer-mac.webp)
 _그림 1. Mac에 설치한 Packet Tracer 9.0.1 첫 화면_
 
-> [!WARNING]
-> NetAcad 로그인 없이 바로 받게 해 주는 사이트의 설치 파일은 쓰지 않는다. 공식 경로가 아니면 파일이 바뀌었는지 확인할 방법이 없다.
-
 ## 2. Getting Started with Cisco Packet Tracer
 
 NetAcad의 무료 입문 강좌다. Module 1에서 설치와 개요를, 이후 모듈에서 인터페이스와 간단한 네트워크 구성을 다룬다.
@@ -57,28 +54,19 @@ _그림 2. Getting Started with Cisco Packet Tracer 강좌_
 3. PC0 › Desktop › SSH Client로 PC1에 접속 시도
 4. Simulation 모드로 바꿔 패킷 흐름 확인
 
-결과는 실패였다. Simulation 화면에서 PC0 쪽 PDU에 빨간 X 표시가 떴다.
+현재 PC 2개와 연결만 하고 IPv4, Gateway, Subnet 설정을 하지 않았다. 그렇게 Simulation 화면에서 PC0 쪽 PDU에 빨간 X 표시가 떴다.
 
 ![PC 간 SSH 시도 실패](./03-pc-ssh-fail.webp)
-_그림 3. PC0에서 PC1로 SSH를 시도했다가 실패한 장면_
-
-실패할 만한 이유를 정리해 보면 세 가지다.
-
-| 원인 후보 | 설명 |
-|---|---|
-| 케이블 | PC와 PC처럼 같은 종류의 장비를 직접 이으려면 원래 크로스오버 케이블을 쓴다. 스트레이트 케이블은 PC와 스위치처럼 다른 종류의 장비를 이을 때 쓴다 |
-| IP 설정 | 두 PC에 IP 주소를 주지 않았다면 애초에 통신할 주소가 없다 |
-| SSH 서버 | SSH는 접속을 받아 줄 서버가 상대편에 있어야 한다. Packet Tracer의 PC에는 SSH 클라이언트만 있고, SSH 접속은 SSH를 설정한 라우터나 스위치에 하는 게 일반적이다 |
+_그림 3. PC0에서 PC1로 SSH를 시도 장면_
 
 > [!NOTE]
-> 케이블 종류, IP 설정, SSH 서버 설정은 뒤에서 PART 02(케이블)와 PART 07(라우터 접속)을 공부하면서 하나씩 고쳐 보고 다시 시도할 예정이다.
+> 이전에 GNS3정도 사용해본적이 있으나 이 CISCO의 인터페이스는 이번이 처음이기도 해서 아직 기능부분은 잘 모르지만 천천히 알아가고자 한다.
 
 ## 정리
 
 - NetAcad Lab Downloads에서 Packet Tracer 9.0.1을 받아 Mac에 설치했다
 - Getting Started 강좌로 설치와 기본 화면 구성을 확인했다
-- PC끼리 SSH를 시도해 실패하는 장면을 Simulation 모드로 확인했다
-- 다음 글부터 후니 책 PART 01을 시작한다
+- 간단하게 CISCO Packet Tracer 인터페이스를 사용해봤다
 
 ## 참고 자료
 
