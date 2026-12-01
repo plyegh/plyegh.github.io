@@ -91,6 +91,23 @@ fetched in the browser with a token you paste in. Without a token the page only 
   ends with a locked "비공개 정리" box that opens that note for whoever has the token.
 - Never put private notes in this repository: everything here is published.
 
+## 보안 이슈 (`/public/issues/`)
+
+A feed of security news picked from X: one line, the account and a link. Nothing from the post itself is stored.
+
+1. Open an issue with the `secnews` label (bookmark `https://github.com/plyegh/plyegh.github.io/issues/new?labels=secnews`).
+2. Write one line and the X link — in the title, the body, or both. Several links → several items. `#tag` words become tags.
+   ```
+   AI 연구소가 RSA-2048을 깼다는 소문 #미확인
+   https://x.com/wilming/status/2126849317793395149
+   ```
+3. `.github/workflows/secnews.yml` runs `scripts/add-secnews.mjs`, commits `src/data/secnews.json`, starts a deploy, comments `✅ n건 등록 (12월 n/28)` and closes the issue.
+
+- Only issues opened by `plyegh` are read. A link already in the list is skipped.
+- On a problem (no link, no summary) it comments `❌` and leaves the issue open — edit the issue and it runs again.
+- The time on a card comes from the post ID; the monthly counter (goal 28) counts by the day the item was added, in KST.
+- To fix or remove an item, edit `src/data/secnews.json` on GitHub.
+
 ## Search
 
 `npm run build` runs [Pagefind](https://pagefind.app) after Astro, so search (the `/personal/search/` page and the terminal's `grep`) only works on a build: `npm run build && npm run preview`.

@@ -10,7 +10,7 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   /** which header item is current */
-  nav?: 'blog' | 'about' | 'activity';
+  nav?: 'blog' | 'about' | 'activity' | 'issues';
   /** keep the page out of search engines */
   noindex?: boolean;
 }
@@ -25,6 +25,7 @@ const NAV = [
   { id: 'blog', label: '블로그', href: `${PUBLIC}/` },
   { id: 'about', label: '소개', href: `${PUBLIC}/about/` },
   { id: 'activity', label: '활동', href: `${PUBLIC}/activity/` },
+  { id: 'issues', label: '보안 이슈', href: `${PUBLIC}/issues/` },
 ];
 ---
 <!doctype html>
@@ -69,7 +70,7 @@ const NAV = [
           <input type="search" name="q" placeholder="글 검색" aria-label="글 검색" autocomplete="off">
         </form>
         <a class="p-search-link" href={`${PUBLIC}/search/`} aria-label="글 검색"><Fragment set:html={SEARCH} /></a>
-        <a class="p-pill" href={`${PERSONAL}/`}>개인 블로그 ↗</a>
+        <a class="p-pill" href={`${PERSONAL}/`} aria-label="개인 블로그">개인<span class="p-pill-x"> 블로그</span> ↗</a>
       </div>
     </div>
   </header>

@@ -271,6 +271,30 @@ a.p-pages-step:hover { border-color: var(--ink-3); }
   .p-activity .tl-entry::before, .p-activity .tl-left::before { left: -2px; right: auto; }
 }
 
+/* 보안 이슈 feed (/public/issues/) */
+.sn-goal { display: flex; align-items: center; gap: 16px; max-width: 720px; margin-top: 28px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-3); }
+.sn-goal-txt { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; font-size: 15px; color: var(--ink-2); }
+.sn-goal-txt strong { font-size: 15px; color: var(--ink); }
+.sn-goal-txt b { font-size: 22px; font-weight: 800; color: var(--accent); }
+.sn-bar { flex: 1; height: 8px; border-radius: 999px; background: #E3E7EE; overflow: hidden; }
+.sn-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.sn-month { max-width: 720px; margin-top: 40px; }
+.sn-month:last-child { padding-bottom: 88px; }
+.sn-month h2 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.sn-month h2 span { margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.sn-feed { list-style: none; margin: 14px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.sn-card { display: flex; gap: 14px; padding: 18px 20px; }
+.sn-card + .sn-card { border-top: 1px solid var(--line); }
+.sn-av { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 800; color: #fff; background: hsl(var(--h) 62% 46%); }
+.sn-body { min-width: 0; flex: 1; }
+.sn-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; color: var(--ink-3); }
+.sn-handle { font-weight: 700; color: var(--ink); }
+.sn-sum { margin-top: 4px; font-size: 16px; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.sn-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.sn-tag { font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 9px; }
+.sn-link { margin-left: auto; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.sn-link:hover { color: var(--accent); }
+
 @media (max-width: 1000px) {
   .p-about { grid-template-columns: 1fr; }
   .p-side { position: static; }
@@ -289,7 +313,9 @@ a.p-pages-step:hover { border-color: var(--ink-3); }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
   .p-hd { gap: 14px; }
-  .p-nav { gap: 16px; font-size: 14px; }
+  .p-nav { gap: 14px; font-size: 14px; white-space: nowrap; }
+  .sn-card { padding: 16px; gap: 12px; }
+  .sn-goal { padding: 14px 16px; }
   .p-logo span { display: none; }
   .p-hero { margin-top: 16px; }
   .p-slide { min-height: 240px; }
@@ -317,4 +343,13 @@ a.p-pages-step:hover { border-color: var(--ink-3); }
   .p-about .about-items li { grid-template-columns: 1fr; }
   .p-about .it-date { grid-column: 1; grid-row: auto; margin-top: 4px; }
   .p-activity .tl-thumb { width: 72px; height: 54px; }
+}
+
+/* four menu items still fit on narrow phones */
+@media (max-width: 420px) {
+  .p-hd { gap: 10px; }
+  .p-nav { gap: 11px; }
+  .p-hd-r { gap: 8px; }
+  .p-pill { padding: 8px 10px; }
+  .p-pill-x { display: none; }
 }
