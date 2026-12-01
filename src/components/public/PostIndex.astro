@@ -4,13 +4,14 @@
 // Page 1 lives at `base`, page n at `${base}page/n/`.
 import PostCard from './PostCard.astro';
 import { CATEGORIES, PUBLIC } from '../../data/site';
-import { PAGE_SIZE, pagesOf, type Post } from '../../lib/posts';
+import { PAGE_SIZE, allListPosts, pagesOf, type Post } from '../../lib/posts';
 
 interface Props { all: Post[]; active?: string; page?: number }
 const { all, active = '', page = 1 } = Astro.props;
 const tabs = CATEGORIES.filter((c) => all.some((p) => p.category === c.slug)); // only categories that have posts
-// newest first by the post's own date
-const list = active ? all.filter((p) => p.category === active) : all;
+// newest first by the post's own date; "전체" leaves out hideFromAll categories (study)
+const allList = allListPosts(all);
+const list = active ? all.filter((p) => p.category === active) : allList;
 const pages = pagesOf(list, active ? PAGE_SIZE : PAGE_SIZE + 1);
 const posts = pages[page - 1] ?? [];
 const featured = !active && page === 1 ? posts[0] : undefined;
@@ -20,7 +21,7 @@ const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
 const total = pages.length;
 ---
 <nav class="p-tabs" aria-label="카테고리">
-  <a class="p-tab" href={`${PUBLIC}/`} aria-current={active === '' ? 'page' : undefined}>전체<span class="p-tab-n" aria-label={`${all.length}개`}>{all.length}</span></a>
+  <a class="p-tab" href={`${PUBLIC}/`} aria-current={active === '' ? 'page' : undefined}>전체<span class="p-tab-n" aria-label={`${allList.length}개`}>{allList.length}</span></a>
   {tabs.map((c) => {
     const n = all.filter((p) => p.category === c.slug).length;
     return <a class="p-tab" href={`${PUBLIC}/posts/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>{c.ko}<span class="p-tab-n" aria-label={`${n}개`}>{n}</span></a>;
