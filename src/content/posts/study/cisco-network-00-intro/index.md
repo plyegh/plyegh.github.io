@@ -26,6 +26,9 @@ seriesOrder: 0
 
 ## 주교재
 
+![후니의 쉽게 쓴 시스코 네트워킹](./01-huni-book.webp)
+_그림 1. 주교재로 쓸 후니의 쉽게 쓴 시스코 네트워킹_
+
 | 책 | 쓰는 이유 |
 |---|---|
 | 후니의 쉽게 쓴 시스코 네트워킹 Vol.1 | 케이블, TCP/IP, IP 주소, 스위치, 라우터까지 기초 흐름 |
@@ -34,6 +37,9 @@ seriesOrder: 0
 국내 Cisco 입문서로 오래 읽혀 온 책이고, 목차 흐름이 CCNA 범위와 거의 겹친다. 책 한 PART를 하나의 단위로 잡고 공부한다.
 
 ## 실습 도구
+
+![Cisco Packet Tracer](./02-packet-tracer.webp)
+_그림 2. 실습에 쓸 Cisco Packet Tracer_
 
 | 도구 | 용도 |
 |---|---|
