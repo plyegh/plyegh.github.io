@@ -1,0 +1,74 @@
+---
+// /public/issues/ — 보안 이슈: a tweet-style timeline of short posts about security news seen on X.
+// Posts are written on /public/issues/write/ and live in src/data/secnews.json.
+// An X link in a post becomes a link card; nothing from X itself is stored or loaded.
+import Public from '../../../layouts/Public.astro';
+import { PROFILE, PUBLIC_PROFILE, PUBLIC } from '../../../data/site';
+import posts from '../../../data/secnews.json';
+import { GOAL, type SecPost, xLink, segments, when, day, monthOf, shortUrl } from '../../../lib/secnews';
+
+const list = (posts as SecPost[]).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+const now = new Date().toISOString();
+const done = list.filter((p) => monthOf(p.createdAt) === monthOf(now)).length;
+const month = Number(monthOf(now).split('-')[1]);
+const LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>';
+---
+<Public title="보안 이슈" description="X에서 본 최신 보안 이슈를 짧게 남기는 타임라인" nav="issues">
+  <div class="wrap sn">
+    <header class="sn-head">
+      <div>
+        <h1>보안 이슈</h1>
+        <p>X에서 본 보안 이슈를 짧게 남깁니다.</p>
+      </div>
+      <a class="sn-new" href={`${PUBLIC}/issues/write/`}>글쓰기</a>
+    </header>
+    <p class="sn-count">{month}월 <b>{done}</b> / {GOAL}</p>
+
+    {list.length === 0 && <p class="p-empty">아직 작성된 글이 없습니다.</p>}
+
+    <ol class="sn-feed">
+      {list.map((p) => {
+        const x = xLink(p.text);
+        return (
+          <li class="sn-post" id={`t-${p.id}`}>
+            <img class="sn-av" src={PROFILE.avatar} alt="" width="44" height="44" loading="lazy">
+            <div class="sn-main">
+              <p class="sn-meta">
+                <span class="sn-name">{PUBLIC_PROFILE.name}</span>
+                <span class="sn-handle">@{PROFILE.user}</span>
+                <span aria-hidden="true">·</span>
+                <a class="sn-time" href={`#t-${p.id}`}><time datetime={p.createdAt}>{when(p.createdAt)}</time></a>
+              </p>
+              <p class="sn-text">{segments(p.text, x?.url).map((s) =>
+                s.k === 'url' ? <a href={s.v} target="_blank" rel="noopener noreferrer">{shortUrl(s.v)}</a>
+                : s.k === 'tag' ? <span class="sn-tag">{s.v}</span>
+                : s.v)}</p>
+              {x && (
+                <a class="sn-x" href={x.url} target="_blank" rel="noopener noreferrer">
+                  <span class="sn-x-top"><b>@{x.handle}</b><span>· {day(x.postedAt)}</span></span>
+                  <span class="sn-x-url">x.com/{x.handle}/status/{x.status}</span>
+                  <span class="sn-x-go">원문 보기<Fragment set:html={OUT} /></span>
+                </a>
+              )}
+              <div class="sn-act">
+                <button class="sn-copy" type="button" data-id={p.id}><Fragment set:html={LINK} /><span>링크 복사</span></button>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</Public>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.sn-copy').forEach((b) => b.addEventListener('click', async () => {
+    const label = b.querySelector('span')!;
+    try {
+      await navigator.clipboard.writeText(`${location.origin}${location.pathname}#t-${b.dataset.id}`);
+      label.textContent = '복사됨!';
+    } catch { label.textContent = '복사 실패'; }
+    setTimeout(() => { label.textContent = '링크 복사'; }, 1600);
+  }));
+</script>
