@@ -93,20 +93,13 @@ fetched in the browser with a token you paste in. Without a token the page only 
 
 ## 보안 이슈 (`/public/issues/`)
 
-A feed of security news picked from X: one line, the account and a link. Nothing from the post itself is stored.
+A tweet-style timeline of short posts about security news seen on X. Posts live in `src/data/secnews.json` (`id`, `createdAt`, `text`).
 
-1. Open an issue with the `secnews` label (bookmark `https://github.com/plyegh/plyegh.github.io/issues/new?labels=secnews`).
-2. Write one line and the X link — in the title, the body, or both. Several links → several items. `#tag` words become tags.
-   ```
-   AI 연구소가 RSA-2048을 깼다는 소문 #미확인
-   https://x.com/wilming/status/2126849317793395149
-   ```
-3. `.github/workflows/secnews.yml` runs `scripts/add-secnews.mjs`, commits `src/data/secnews.json`, starts a deploy, comments `✅ n건 등록 (12월 n/28)` and closes the issue.
-
-- Only issues opened by `plyegh` are read. A link already in the list is skipped.
-- On a problem (no link, no summary) it comments `❌` and leaves the issue open — edit the issue and it runs again.
-- The time on a card comes from the post ID; the monthly counter (goal 28) counts by the day the item was added, in KST.
-- To fix or remove an item, edit `src/data/secnews.json` on GitHub.
+- Write at `/public/issues/write/`: type a line and paste the X link, then 게시하기. The page commits to `src/data/secnews.json` through the GitHub API and that push deploys the site (1–2 minutes).
+- It needs a fine-grained token for this repository only, with **Contents: read and write**. The token is kept in the tab (or on the device if 이 기기에 저장 is ticked) and only sent to api.github.com.
+- An X link becomes a link card (`@handle`, the post date read from its ID, 원문 보기). Its tracking query is dropped. The same X link can't be posted twice.
+- `#word` is shown as a tag. The header counts this month's posts against the goal of 28 (KST).
+- To fix or remove a post, edit `src/data/secnews.json` on GitHub.
 
 ## Search
 
