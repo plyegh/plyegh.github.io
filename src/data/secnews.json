@@ -3,5 +3,10 @@
     "id": "mx5g4pmn",
     "createdAt": "2026-12-02T01:27:31Z",
     "text": "UEFI 펌웨어 오픈소스 구현체 EDK II의 PXE 네트워크 부팅 코드에서 사전 부팅 원격 코드 실행 취약점(CVE-2026-97631, CVSS 9.5)이 나왔다. 조작한 ICMP 패킷만으로 OS가 뜨기 전에 공격할 수 있다. 허거겈\nX 링크: https://x.com/matrosov/status/2127553489517805703"
+  },
+  {
+    "id": "mx6a1a4p",
+    "createdAt": "2026-12-02T15:24:40Z",
+    "text": "블로그·CMS 솔루션 Movable Type의 mt-wizard.cgi에서 인증 없이 원격으로 OS 명령을 실행할 수 있는 취약점(CVE-2026-125615, CVSS 9.8)이 나왔다. 이미 실제 공격이 관측됐고, 지원이 끝난 구버전까지 영향을 받는다고 한다.\nX 링크: https://x.com/i/trending/2127640059293663390"
   }
 ]
