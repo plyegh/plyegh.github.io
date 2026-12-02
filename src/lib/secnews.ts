@@ -6,7 +6,6 @@ export interface SecPost { id: string; createdAt: string; text: string }
 export interface XLink { url: string; handle: string; status: string; postedAt: string }
 export type Seg = { k: 'text' | 'url' | 'tag'; v: string };
 
-export const GOAL = 28;
 export const MAX = 280;
 export const FILE = 'src/data/secnews.json';
 
@@ -50,5 +49,4 @@ export function when(iso: string) {
   return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} · ${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`;
 }
 export const day = (iso: string) => { const d = k(iso); return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`; };
-export const monthOf = (iso: string) => { const d = k(iso); return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}`; };
 export const shortUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/^(.{36}).+$/, '$1…');

@@ -98,7 +98,7 @@ A tweet-style timeline of short posts about security news seen on X. Posts live 
 - Write at `/public/issues/write/`: type a line and paste the X link, then 게시하기. The page commits to `src/data/secnews.json` through the GitHub API and that push deploys the site (1–2 minutes).
 - It needs a fine-grained token for this repository only, with **Contents: read and write**. The token is kept in the tab (or on the device if 이 기기에 저장 is ticked) and only sent to api.github.com.
 - An X link becomes a link card (`@handle`, the post date read from its ID, 원문 보기). Its tracking query is dropped. The same X link can't be posted twice.
-- `#word` is shown as a tag. The header counts this month's posts against the goal of 28 (KST).
+- `#word` is shown as a tag.
 - To fix or remove a post, edit `src/data/secnews.json` on GitHub.
 
 ## Search
