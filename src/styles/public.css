@@ -280,9 +280,7 @@ a.p-pages-step:hover { border-color: var(--ink-3); }
 .sn-new:hover { opacity: .85; }
 .sn-new.ghost { background: #fff; color: var(--ink-2); border-color: var(--line); }
 .sn-new.ghost:hover { color: var(--ink); border-color: var(--ink); opacity: 1; }
-.sn-count { margin-top: 18px; font-size: 14px; color: var(--ink-3); }
-.sn-count b { color: var(--accent); font-weight: 800; }
-.sn-feed { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.sn-feed { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .sn-post { display: flex; gap: 12px; padding: 16px 4px; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
 .sn-post:target { background: var(--accent-soft); }
 .sn-av { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }

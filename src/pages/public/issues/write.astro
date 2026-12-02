@@ -51,7 +51,7 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
 </Public>
 
 <script>
-  import { FILE, MAX, GOAL, normalize, xLink, segments, when, day, monthOf, shortUrl, type SecPost } from '../../../lib/secnews';
+  import { FILE, MAX, normalize, xLink, segments, when, day, shortUrl, type SecPost } from '../../../lib/secnews';
 
   const root = document.getElementById('sw')!;
   const API = `https://api.github.com/repos/${root.dataset.owner}/${root.dataset.repo}/contents/${FILE}`;
@@ -141,10 +141,9 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
         const first = raw.split('\n')[0].replace(/https?:\/\/\S+/g, '').trim() || (x ? `@${x.handle}` : '새 글');
         const put = await gh('PUT', { message: `보안 이슈: ${[...first].slice(0, 50).join('')}`, content: toB64(JSON.stringify(posts, null, 2) + '\n'), sha: got.data.sha, branch: 'main' });
         if (put.conflict) continue; // someone else wrote first: read again and retry
-        const done = posts.filter((p) => monthOf(p.createdAt) === monthOf(item.createdAt)).length;
         text.value = '';
         draw();
-        say(`게시했어요 · ${when(item.createdAt)} · 이번 달 ${done}/${GOAL}. 1~2분 뒤 타임라인에 보여요.`);
+        say(`게시했어요 · ${when(item.createdAt)}. 1~2분 뒤 타임라인에 보여요.`);
         return;
       }
       throw new Error('저장이 계속 겹쳐요. 잠시 뒤 다시 시도해 주세요.');
