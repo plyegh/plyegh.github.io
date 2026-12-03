@@ -317,6 +317,9 @@ a.sn-x:hover { background: var(--bg-soft); }
 .sw-btn:hover { opacity: .85; }
 .sw-btn[disabled] { opacity: .4; cursor: not-allowed; }
 .sw-btn.ghost { background: #fff; color: var(--ink-2); border-color: var(--line); }
+.sw-btns { display: inline-flex; gap: 8px; }
+.sw-btn.ghost.danger { color: var(--red); }
+.sw-btn.ghost.danger:hover { border-color: var(--red); opacity: 1; }
 .sw-status { min-height: 1.4em; font-size: 14px; color: var(--ink-2); }
 .sw-status.err { color: var(--red); }
 .sw-token { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-soft); }

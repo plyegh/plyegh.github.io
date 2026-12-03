@@ -1,6 +1,7 @@
 ---
 // /public/issues/write/ — write a 보안 이슈 post. The browser commits it to src/data/secnews.json
 // through the GitHub API with the owner's token; that push runs the normal deploy.
+// ?edit=<id> opens an existing post to change or delete it; id and createdAt stay as they were.
 import Public from '../../../layouts/Public.astro';
 import { PROFILE, PUBLIC } from '../../../data/site';
 import { MAX } from '../../../lib/secnews';
@@ -10,13 +11,13 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
   <div class="wrap sn">
     <header class="sn-head">
       <div>
-        <h1>새 글</h1>
-        <p>한 줄 요약과 X 링크를 붙여 넣고 게시하세요.</p>
+        <h1 id="sw-title">새 글</h1>
+        <p id="sw-lead">한 줄 요약과 X 링크를 붙여 넣고 게시하세요.</p>
       </div>
       <a class="sn-new ghost" href={`${PUBLIC}/issues/`}>타임라인</a>
     </header>
 
-    <div id="sw" data-owner={owner} data-repo={repo}>
+    <div id="sw" data-owner={owner} data-repo={repo} data-timeline={`${PUBLIC}/issues/`}>
       <form class="sw-box" id="sw-form" autocomplete="off">
         <img class="sn-av" src={PROFILE.avatar} alt="" width="44" height="44">
         <div class="sw-main">
@@ -25,7 +26,10 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
           <div class="sw-preview" id="sw-preview" hidden></div>
           <div class="sw-row">
             <span class="sw-count" id="sw-count">0 / {MAX}</span>
-            <button class="sw-btn" id="sw-post" type="submit" disabled>게시하기</button>
+            <span class="sw-btns">
+              <button class="sw-btn ghost danger" id="sw-delete" type="button" hidden>삭제</button>
+              <button class="sw-btn" id="sw-post" type="submit" disabled>게시하기</button>
+            </span>
           </div>
           <p class="sw-status" id="sw-status" role="status"></p>
         </div>
@@ -86,7 +90,7 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
     const n = [...raw].length;
     count.textContent = `${n} / ${MAX}`;
     count.classList.toggle('over', n > MAX);
-    post.disabled = !raw || n > MAX;
+    post.disabled = !loaded || !raw || n > MAX;
     preview.replaceChildren();
     preview.hidden = !raw;
     if (!raw) return;
@@ -106,56 +110,134 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
     } else preview.append(el('p', 'sw-warn', 'X 링크가 없어요. 링크 없이도 게시할 수는 있어요.'));
   }
 
+  // ?edit=<id>: change or delete that post instead of writing a new one
+  const editId = new URLSearchParams(location.search).get('edit')?.trim() || '';
+  const del = $<HTMLButtonElement>('sw-delete');
+  let loaded = !editId; // in edit mode, posting waits until the post has been read
+
   async function gh(method: string, body?: unknown) {
     const token = store.get();
-    if (!token) throw new Error('먼저 아래에 GitHub 토큰을 넣어 주세요.');
+    // the repo is public, so reading works without a token (GitHub allows 60 such reads an hour)
+    if (!token && method !== 'GET') throw new Error('먼저 아래에 GitHub 토큰을 넣어 주세요.');
     let res: Response;
     try {
       res = await fetch(method === 'GET' ? `${API}?ref=main&t=${Date.now()}` : API, {
         method, cache: 'no-store',
-        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+        headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
         body: body ? JSON.stringify(body) : undefined,
       });
     } catch { throw new Error('GitHub에 연결하지 못했어요. 네트워크를 확인해 주세요.'); }
     if (res.status === 401) throw new Error('토큰이 맞지 않거나 만료됐어요.');
+    if (res.status === 403 && !token) throw new Error('GitHub 읽기 한도에 걸렸어요. 토큰을 넣고 다시 열어 주세요.');
     if (res.status === 403 || res.status === 404) throw new Error('토큰에 이 저장소의 Contents 읽기·쓰기 권한이 없어요.');
     if (res.status === 409 || res.status === 422) return { conflict: true } as const;
     if (!res.ok) throw new Error(`GitHub 오류 (${res.status})`);
     return { conflict: false, data: await res.json() } as const;
   }
 
+  const summary = (raw: string) => {
+    const x = xLink(raw);
+    const first = raw.split('\n')[0].replace(/https?:\/\/\S+/g, '').trim() || (x ? `@${x.handle}` : '새 글');
+    return [...first].slice(0, 50).join('');
+  };
+
+  /** read the file, apply one change, write it back; retried when someone else wrote in between */
+  async function save(change: (posts: SecPost[]) => string) {
+    if (!store.get()) throw new Error('먼저 아래에 GitHub 토큰을 넣어 주세요.');
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const got = await gh('GET');
+      if (got.conflict) throw new Error('파일을 읽지 못했어요.');
+      const posts: SecPost[] = JSON.parse(fromB64(got.data.content));
+      const message = change(posts);
+      const put = await gh('PUT', { message, content: toB64(JSON.stringify(posts, null, 2) + '\n'), sha: got.data.sha, branch: 'main' });
+      if (!put.conflict) return;
+    }
+    throw new Error('저장이 계속 겹쳐요. 잠시 뒤 다시 시도해 주세요.');
+  }
+
   async function publish() {
     const raw = normalize(text.value);
     const x = xLink(raw);
     post.disabled = true;
-    say('게시하는 중…');
+    say(editId ? '수정하는 중…' : '게시하는 중…');
     try {
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const got = await gh('GET');
-        if (got.conflict) throw new Error('파일을 읽지 못했어요.');
-        const posts: SecPost[] = JSON.parse(fromB64(got.data.content));
-        if (x && posts.some((p) => xLink(p.text)?.status === x.status)) throw new Error('이미 올린 X 링크예요.');
-        const now = new Date();
-        const item: SecPost = { id: now.getTime().toString(36), createdAt: now.toISOString().replace(/\.\d{3}Z$/, 'Z'), text: raw };
-        posts.push(item);
-        const first = raw.split('\n')[0].replace(/https?:\/\/\S+/g, '').trim() || (x ? `@${x.handle}` : '새 글');
-        const put = await gh('PUT', { message: `보안 이슈: ${[...first].slice(0, 50).join('')}`, content: toB64(JSON.stringify(posts, null, 2) + '\n'), sha: got.data.sha, branch: 'main' });
-        if (put.conflict) continue; // someone else wrote first: read again and retry
-        text.value = '';
-        draw();
-        say(`게시했어요 · ${when(item.createdAt)}. 1~2분 뒤 타임라인에 보여요.`);
+      if (editId) {
+        await save((posts) => {
+          const p = posts.find((q) => q.id === editId);
+          if (!p) throw new Error('이 글을 찾지 못했어요. 이미 삭제됐을 수 있어요.');
+          if (x && posts.some((q) => q.id !== editId && xLink(q.text)?.status === x.status)) throw new Error('다른 글에 이미 올린 X 링크예요.');
+          p.text = raw; // id and createdAt stay, so the post keeps its place and link
+          return `보안 이슈 수정: ${summary(raw)}`;
+        });
+        say('수정했어요. 1~2분 뒤 타임라인에 반영돼요.');
+        post.disabled = false;
         return;
       }
-      throw new Error('저장이 계속 겹쳐요. 잠시 뒤 다시 시도해 주세요.');
+      let item: SecPost | undefined;
+      await save((posts) => {
+        if (x && posts.some((p) => xLink(p.text)?.status === x.status)) throw new Error('이미 올린 X 링크예요.');
+        const now = new Date();
+        item = { id: now.getTime().toString(36), createdAt: now.toISOString().replace(/\.\d{3}Z$/, 'Z'), text: raw };
+        posts.push(item);
+        return `보안 이슈: ${summary(raw)}`;
+      });
+      text.value = '';
+      draw();
+      say(`게시했어요 · ${when(item!.createdAt)}. 1~2분 뒤 타임라인에 보여요.`);
     } catch (e) {
       say((e as Error).message, true);
       post.disabled = false;
     }
   }
 
+  async function remove() {
+    if (!confirm('이 글을 삭제할까요? 되돌릴 수 없어요.')) return;
+    del.disabled = post.disabled = true;
+    say('삭제하는 중…');
+    try {
+      await save((posts) => {
+        const i = posts.findIndex((q) => q.id === editId);
+        if (i < 0) throw new Error('이 글을 찾지 못했어요. 이미 삭제됐을 수 있어요.');
+        const [gone] = posts.splice(i, 1);
+        return `보안 이슈 삭제: ${summary(gone.text)}`;
+      });
+      text.value = '';
+      draw();
+      text.disabled = true;
+      say('삭제했어요. 1~2분 뒤 타임라인에서 사라져요.');
+    } catch (e) {
+      say((e as Error).message, true);
+      del.disabled = false;
+      draw();
+    }
+  }
+
+  async function openEdit() {
+    $('sw-title').textContent = '글 수정';
+    $('sw-lead').textContent = '내용을 고친 뒤 수정하기를 누르세요. 올린 시각과 글 주소는 그대로예요.';
+    document.title = document.title.replace('보안 이슈 쓰기', '보안 이슈 수정');
+    post.textContent = '수정하기';
+    del.hidden = false;
+    del.disabled = text.disabled = true;
+    say('글을 불러오는 중…');
+    try {
+      const got = await gh('GET');
+      if (got.conflict) throw new Error('파일을 읽지 못했어요.');
+      const p = (JSON.parse(fromB64(got.data.content)) as SecPost[]).find((q) => q.id === editId);
+      if (!p) throw new Error('이 글을 찾지 못했어요. 이미 삭제됐을 수 있어요.');
+      text.value = p.text;
+      loaded = true;
+      text.disabled = del.disabled = false;
+      say(`${when(p.createdAt)}에 올린 글이에요.`);
+      draw();
+      text.focus();
+    } catch (e) { say((e as Error).message, true); }
+  }
+
   text.addEventListener('input', () => { if (status.classList.contains('err')) say(''); draw(); });
   text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !post.disabled) form.requestSubmit(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); publish(); });
+  del.addEventListener('click', remove);
   $('sw-save').addEventListener('click', () => {
     const t = tokenInput.value.trim();
     if (!t) return;
@@ -169,4 +251,5 @@ const [owner, repo] = ['plyegh', 'plyegh.github.io'];
 
   tokenState();
   draw();
+  if (editId) openEdit();
 </script>

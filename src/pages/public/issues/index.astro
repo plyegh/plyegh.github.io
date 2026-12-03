@@ -9,6 +9,7 @@ import { type SecPost, xLink, segments, when, day, shortUrl } from '../../../lib
 
 const list = (posts as SecPost[]).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 const LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const EDIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
 const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>';
 ---
 <Public title="보안 이슈" description="X에서 본 최신 보안 이슈를 짧게 남기는 타임라인" nav="issues">
@@ -49,6 +50,7 @@ const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><p
               )}
               <div class="sn-act">
                 <button class="sn-copy" type="button" data-id={p.id}><Fragment set:html={LINK} /><span>링크 복사</span></button>
+                <a class="sn-copy" href={`${PUBLIC}/issues/write/?edit=${p.id}`}><Fragment set:html={EDIT} /><span>수정</span></a>
               </div>
             </div>
           </li>
