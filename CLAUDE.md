@@ -20,13 +20,13 @@ Astro static blog on GitHub Pages. `/public` is the main blog, `/personal` is a 
 ## Writing guardrails (portfolio posts, read from an interviewer's side)
 An interviewer skims the title and first screen in ~30 seconds, picks one thing to ask about, then digs ("why?", "what was your part?", "where is that number from?").
 
-This is a checklist to consult, not a template. Check which points the post can show and fit them to what the post is; a post does not have to match the N0v4CTF review or contain every item.
+This is a checklist about content, not a template or a visual style. Check which points the post can show and fit them to what the post is; a post does not have to match the N0v4CTF review or contain every item. Big number-card images and callout boxes are not part of the checklist; make the key points stand out in the sentences themselves.
 
 1. **Title**: lead with the result or a number plus what I did. Don't end with just "후기".
-2. **First screen**: one large figure card + the conclusion in ≤3 sentences.
+2. **Opening**: the key point and conclusion come first, in a few plain sentences.
 3. **My part**: say what *I* did, not only "our team".
 4. **Numbers**: every claim has a number, and every number has a source (screenshot, official doc). Show how derived numbers were computed; never assume time zones or units.
-5. **Visuals over tables**: comparisons as bars or before/after cards.
+5. **Numbers in context**: put the number in the sentence with what it means; add a chart only when it genuinely helps.
 6. **Way of thinking**: name how the problem was approached (cause analysis, connecting context, measuring/comparing, elimination) next to the technical content.
 7. **Short and direct**: conclusion first, one idea per sentence, one analogy a child would get.
 8. **Teamwork**: roles, handoffs, who did what.
