@@ -3,7 +3,7 @@ title: "나이프 3기 연합팀 48초 차이로 N0v4CTF 2026 1위 달성"
 date: 2026-11-29T11:00:00+09:00
 tags: [CTF, N0v4CTF, KnightsFrontier, Writeup, Reversing, OSINT]
 description: "269팀 중 6팀이 5031점 동점 사이에서 순위는 마지막 풀이 시각으로 갈렸다. 나이츠 프론티어 3기 15명이 48초 차이로 1위를 한 과정과 협업 방식에 대한 후기글이다."
-cover: ./hero-48s.webp
+cover: ./cover-certificate.webp
 ---
 
 ![2위와의 차이 48초. 마지막 문제를 푼 시각으로 순위 결정](./hero-48s.webp)
