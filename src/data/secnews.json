@@ -18,5 +18,10 @@
     "id": "mx8x50jz",
     "createdAt": "2026-12-04T11:46:57Z",
     "text": "CI/CD 서버 JetBrains TeamCity 온프레미스에서 인증 없이 빌드 에이전트로 위장해 빌드를 가로채고 자격 증명과 시크릿을 빼낼 수 있는 취약점(CVE-2026-136858, CVSS 9.1)이 나왔다. 공개 하루 만에 watchTowr가 실제 악용 시도를 관측했고, 2026.1.7, 2026.2.3 등으로 패치해야 한다.\nX 링크: https://x.com/watchtowrcyber/status/2128592127919604095"
+  },
+  {
+    "id": "mxacjxvu",
+    "createdAt": "2026-12-05T11:46:14Z",
+    "text": "Microsoft Azure API Management Classic(Developer, Basic, Standard, Premium)에서 인증 없이 조작한 요청만으로 관리자 작업을 하고 시크릿을 빼낼 수 있는 취약점(CVE-2026-139934, CVSS 9.8)이 나왔다. 실제 악용돼 CISA KEV에 추가됐고, 플랫폼 쪽은 고쳐졌지만 노출된 키와 시크릿은 직접 교체해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2129091401728315455"
   }
 ]
