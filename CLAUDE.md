@@ -3,7 +3,7 @@
 Astro static blog on GitHub Pages. `/public` is the main blog, `/personal` is a playground.
 
 ## Workflow
-- Branch from `main` and open a PR. Explain exactly what changed and merge only after 동준 approves, then confirm the `deploy.yml` run finished.
+- Branch from `main`, push, and open a PR. Do not merge: give 동준 the PR link and explain exactly what changed. 동준 merges it himself on GitHub.
 - Build check: `npm run build` (`render-docs` + `astro build` + `pagefind`).
 - Never commit test screenshots, scratch data, or anything from the private-notes repo.
 - Photos: strip metadata, mosaic faces of outsiders (not our own team or staff). Mask personal data in screenshots (IDs, birth dates, teammates' names and avatars unless agreed).
