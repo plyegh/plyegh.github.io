@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Public from '../../../../layouts/Public.astro';
 import DocViewer from '../../../../components/DocViewer.astro';
-import { PROFILE, PUBLIC, PUBLIC_PROFILE, categoryKo } from '../../../../data/site';
+import { PROFILE, PUBLIC, PUBLIC_PROFILE, categoryKo, isRoom } from '../../../../data/site';
 import { getPublicPosts, formatDate, formatDateKo, readingMinutes, seriesOf, seriesStart, type Post } from '../../../../lib/posts';
 
 export async function getStaticPaths() {
@@ -21,13 +21,16 @@ interface Props { post: Post; newer?: Post; older?: Post; series: Post[] }
 const { post, newer, older, series } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+// 개인 공부 posts belong to their own menu page, not the blog list
+const room = isRoom(post.category);
+const listHref = room ? `${PUBLIC}/${post.category}/` : `${PUBLIC}/posts/${post.category}/`;
 ---
-<Public title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.date}>
+<Public title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.date} nav={room ? 'study' : 'blog'}>
   <div class="wrap p-post">
     <article data-pagefind-body data-pagefind-meta={`date:${formatDate(post.data.date)}`} data-pagefind-filter={`category:${post.category}`}>
       <span data-pagefind-filter="site:public" hidden></span>
-      <a class="p-back" href={`${PUBLIC}/`} data-pagefind-ignore>← 블로그</a><br>
-      <a class="p-chip" href={`${PUBLIC}/posts/${post.category}/`} data-pagefind-ignore>{categoryKo(post.category)}</a>
+      <a class="p-back" href={room ? listHref : `${PUBLIC}/`} data-pagefind-ignore>← {room ? categoryKo(post.category) : '블로그'}</a><br>
+      <a class="p-chip" href={listHref} data-pagefind-ignore>{categoryKo(post.category)}</a>
       <h1>{post.data.title}</h1>
       {post.data.description && <p class="p-sub">{post.data.description}</p>}
       <div class="p-byline" data-pagefind-ignore>

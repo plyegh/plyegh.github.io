@@ -3,12 +3,13 @@
 // Page 1 of "전체" shows the newest post as the large card above the grid.
 // Page 1 lives at `base`, page n at `${base}page/n/`.
 import PostCard from './PostCard.astro';
-import { CATEGORIES, PUBLIC } from '../../data/site';
+import { CATEGORIES, PUBLIC, isRoom } from '../../data/site';
 import { PAGE_SIZE, allListPosts, pagesOf, type Post } from '../../lib/posts';
 
-interface Props { all: Post[]; active?: string; page?: number }
-const { all, active = '', page = 1 } = Astro.props;
-const tabs = CATEGORIES.filter((c) => all.some((p) => p.category === c.slug)); // only categories that have posts
+// `room` lists one category on its own page (개인 공부): no tabs, pages under `${PUBLIC}/<room>/`
+interface Props { all: Post[]; active?: string; page?: number; room?: boolean }
+const { all, active = '', page = 1, room = false } = Astro.props;
+const tabs = CATEGORIES.filter((c) => !isRoom(c.slug) && all.some((p) => p.category === c.slug)); // only categories that have posts
 // newest first by the post's own date; "전체" leaves out hideFromAll categories (study)
 const allList = allListPosts(all);
 const list = active ? all.filter((p) => p.category === active) : allList;
@@ -16,17 +17,17 @@ const pages = pagesOf(list, active ? PAGE_SIZE : PAGE_SIZE + 1);
 const posts = pages[page - 1] ?? [];
 const featured = !active && page === 1 ? posts[0] : undefined;
 const cards = featured ? posts.slice(1) : posts;
-const base = active ? `${PUBLIC}/posts/${active}/` : `${PUBLIC}/`;
+const base = room ? `${PUBLIC}/${active}/` : active ? `${PUBLIC}/posts/${active}/` : `${PUBLIC}/`;
 const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
 const total = pages.length;
 ---
-<nav class="p-tabs" aria-label="카테고리">
+{!room && <nav class="p-tabs" aria-label="카테고리">
   <a class="p-tab" href={`${PUBLIC}/`} aria-current={active === '' ? 'page' : undefined}>전체<span class="p-tab-n" aria-label={`${allList.length}개`}>{allList.length}</span></a>
   {tabs.map((c) => {
     const n = all.filter((p) => p.category === c.slug).length;
     return <a class="p-tab" href={`${PUBLIC}/posts/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>{c.ko}<span class="p-tab-n" aria-label={`${n}개`}>{n}</span></a>;
   })}
-</nav>
+</nav>}
 {featured && <PostCard post={featured} featured />}
 {posts.length ? (
   <div class:list={['p-grid', { 'has-pager': total > 1 }]}>{cards.map((p) => <PostCard post={p} />)}</div>

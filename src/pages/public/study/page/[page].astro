@@ -1,0 +1,22 @@
+---
+// Page 2 and on of /public/study/.
+import Public from '../../../../layouts/Public.astro';
+import PostIndex from '../../../../components/public/PostIndex.astro';
+import { STUDY } from '../../../../data/site';
+import { getPublicPosts, pagesOf } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublicPosts();
+  return pagesOf(posts.filter((p) => p.category === STUDY)).slice(1).map((_, i) => ({ params: { page: String(i + 2) } }));
+}
+const page = Number(Astro.params.page);
+const posts = await getPublicPosts();
+---
+<Public title={`개인 공부 ${page}페이지`} description={`개인 공부 글 목록 ${page}페이지`} nav="study">
+  <div class="wrap">
+    <header class="p-page-head">
+      <h1>개인 공부</h1>
+    </header>
+    <div class="p-study-list"><PostIndex all={posts} active={STUDY} page={page} room /></div>
+  </div>
+</Public>

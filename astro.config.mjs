@@ -41,6 +41,8 @@ const redirects = {
   [`${PUB}/posts/contest-cert/kucis-2026-excellent-club-presentation`]: `${PUB}/posts/paper-conf/kucis-2026-excellent-club-presentation/`,
   [`${P}/posts/playground/aps-2026-endparty`]: `${PUB}/posts/etc/aps-2026-endparty/`,
   [`${PUB}/posts/paper-conf/aps-2026-endparty`]: `${PUB}/posts/etc/aps-2026-endparty/`,
+  // 개인 공부 moved from a blog tab to its own menu page
+  [`${PUB}/posts/study`]: `${PUB}/study/`,
 };
 const redirectPaths = new Set(Object.keys(redirects));
 

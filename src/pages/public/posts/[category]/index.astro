@@ -1,13 +1,13 @@
 ---
 import Public from '../../../../layouts/Public.astro';
 import PostIndex from '../../../../components/public/PostIndex.astro';
-import { CATEGORIES, categoryKo } from '../../../../data/site';
+import { CATEGORIES, categoryKo, isRoom } from '../../../../data/site';
 import { getPublicPosts } from '../../../../lib/posts';
 
 // only categories that have posts get a page (and a tab)
 export async function getStaticPaths() {
   const posts = await getPublicPosts();
-  return CATEGORIES.filter((c) => posts.some((p) => p.category === c.slug)).map((c) => ({ params: { category: c.slug } }));
+  return CATEGORIES.filter((c) => !isRoom(c.slug) && posts.some((p) => p.category === c.slug)).map((c) => ({ params: { category: c.slug } }));
 }
 const { category } = Astro.params;
 const posts = await getPublicPosts();
