@@ -83,6 +83,7 @@ export const CATEGORIES = [
   { slug: 'study', label: 'study', name: 'Study Notes', ko: '개인 공부', hideFromAll: true },
   { slug: 'paper-conf', label: 'paper&conf', name: 'Papers / Conferences', ko: '논문 · 컨퍼런스' },
   { slug: 'contest-cert', label: 'contest&cert', name: 'Contests / Certifications', ko: '공모전 · 자격증' },
+  { slug: 'etc', label: 'etc', name: 'Etc', ko: '기타' },
   { slug: 'playground', label: 'playground', name: 'Playground', ko: 'Playground', personalOnly: true },
 ] as const;
 
