@@ -1,0 +1,19 @@
+---
+// /public/study/ — 개인 공부: study notes get their own menu page instead of a blog tab.
+// Posts still live in src/content/posts/study/ and keep their /public/posts/study/<slug>/ addresses.
+import Public from '../../../layouts/Public.astro';
+import PostIndex from '../../../components/public/PostIndex.astro';
+import { STUDY } from '../../../data/site';
+import { getPublicPosts } from '../../../lib/posts';
+
+const posts = await getPublicPosts();
+---
+<Public title="개인 공부" description="네트워크 문서를 읽으며 서버·클라우드 인프라를 공부한 기록" nav="study">
+  <div class="wrap">
+    <header class="p-page-head">
+      <h1>개인 공부</h1>
+      <p>네트워크 문서를 읽으며 서버·클라우드 인프라를 공부한 기록입니다.</p>
+    </header>
+    <div class="p-study-list"><PostIndex all={posts} active={STUDY} room /></div>
+  </div>
+</Public>

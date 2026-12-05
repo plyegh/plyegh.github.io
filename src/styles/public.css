@@ -384,11 +384,16 @@ a.sn-x:hover { background: var(--bg-soft); }
   .p-activity .tl-thumb { width: 72px; height: 54px; }
 }
 
-/* four menu items still fit on narrow phones */
-@media (max-width: 420px) {
-  .p-hd { gap: 10px; }
-  .p-nav { gap: 11px; }
+.p-study-list { margin-top: 32px; }
+
+/* phones: logo and buttons on the first row, the five menu items on a second row */
+@media (max-width: 600px) {
+  .p-hd { flex-wrap: wrap; height: auto; row-gap: 0; padding-top: 10px; }
   .p-hd-r { gap: 8px; }
-  .p-pill { padding: 8px 10px; }
+  .p-nav { order: 3; width: 100%; gap: 20px; padding: 10px 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .p-nav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 360px) {
+  .p-nav { gap: 14px; }
   .p-pill-x { display: none; }
 }

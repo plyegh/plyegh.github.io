@@ -10,7 +10,7 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   /** which header item is current */
-  nav?: 'blog' | 'about' | 'activity' | 'issues';
+  nav?: 'blog' | 'about' | 'activity' | 'study' | 'issues';
   /** keep the page out of search engines */
   noindex?: boolean;
 }
@@ -25,6 +25,7 @@ const NAV = [
   { id: 'blog', label: '블로그', href: `${PUBLIC}/` },
   { id: 'about', label: '소개', href: `${PUBLIC}/about/` },
   { id: 'activity', label: '활동', href: `${PUBLIC}/activity/` },
+  { id: 'study', label: '개인 공부', href: `${PUBLIC}/study/` },
   { id: 'issues', label: '보안 이슈', href: `${PUBLIC}/issues/` },
 ];
 ---
