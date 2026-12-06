@@ -23,5 +23,10 @@
     "id": "mxacjxvu",
     "createdAt": "2026-12-05T11:46:14Z",
     "text": "Microsoft Azure API Management Classic(Developer, Basic, Standard, Premium)에서 인증 없이 조작한 요청만으로 관리자 작업을 하고 시크릿을 빼낼 수 있는 취약점(CVE-2026-139934, CVSS 9.8)이 나왔다. 실제 악용돼 CISA KEV에 추가됐고, 플랫폼 쪽은 고쳐졌지만 노출된 키와 시크릿은 직접 교체해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2129091401728315455"
+  },
+  {
+    "id": "mxbs1sqk",
+    "createdAt": "2026-12-06T11:47:48Z",
+    "text": "ID 관리 솔루션 Ping Identity PingIDM에서 낮은 권한 계정만으로 서버에서 임의 스크립트를 실행하거나 권한을 올릴 수 있는 취약점 2개(CVE-2026-80325, CVE-2026-80326, CVSS 9.3)가 실제 악용돼 12월 4일 CISA KEV에 추가됐다. 대응 기한이 12월 7일로 짧고, 8.1.2, 8.0.3, 7.5.4 업그레이드 뒤 설정 변경도 필요하다.\nX 링크: https://x.com/modularciso/status/2129225782824243406"
   }
 ]
