@@ -28,5 +28,10 @@
     "id": "mxbs1sqk",
     "createdAt": "2026-12-06T11:47:48Z",
     "text": "ID 관리 솔루션 Ping Identity PingIDM에서 낮은 권한 계정만으로 서버에서 임의 스크립트를 실행하거나 권한을 올릴 수 있는 취약점 2개(CVE-2026-80325, CVE-2026-80326, CVSS 9.3)가 실제 악용돼 12월 4일 CISA KEV에 추가됐다. 대응 기한이 12월 7일로 짧고, 8.1.2, 8.0.3, 7.5.4 업그레이드 뒤 설정 변경도 필요하다.\nX 링크: https://x.com/modularciso/status/2129225782824243406"
+  },
+  {
+    "id": "mxd7fl70",
+    "createdAt": "2026-12-07T11:46:12Z",
+    "text": "Microsoft Exchange Server의 Outlook Web Access(OWA)에서 계정 없이 조작한 메일만으로 피해자 브라우저에서 스크립트를 실행해 메일을 읽거나 보낼 수 있는 제로데이(CVE-2026-145693, CVSS 9.3)가 실제 악용 중이다. 아직 정식 패치가 없어 EEMS 완화 조치를 확인해야 하고, Exchange 2016과 2019는 패치가 나오지 않는다.\nX 링크: https://x.com/MSFTExchange/status/2129750995676835958"
   }
 ]
