@@ -33,5 +33,10 @@
     "id": "mxd7fl70",
     "createdAt": "2026-12-07T11:46:12Z",
     "text": "Microsoft Exchange Server의 Outlook Web Access(OWA)에서 계정 없이 조작한 메일만으로 피해자 브라우저에서 스크립트를 실행해 메일을 읽거나 보낼 수 있는 제로데이(CVE-2026-145693, CVSS 9.3)가 실제 악용 중이다. 아직 정식 패치가 없어 EEMS 완화 조치를 확인해야 하고, Exchange 2016과 2019는 패치가 나오지 않는다.\nX 링크: https://x.com/MSFTExchange/status/2129750995676835958"
+  },
+  {
+    "id": "mxemw9qz",
+    "createdAt": "2026-12-08T11:46:50Z",
+    "text": "원격 접속 도구 TeamViewer의 Remote, Tensor, ONE 클라이언트에서 로그인이나 클릭 없이 네트워크로 코드를 실행할 수 있는 취약점 체인(CVE-2026-125690, CVSS 10.0)이 12월 7일 패치됐다. 아직 악용 정황은 없지만 Windows, macOS, Linux, 모바일까지 영향을 받아 데스크톱은 15.84.7로 바로 업데이트해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2129923347253518435"
   }
 ]
