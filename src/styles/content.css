@@ -23,6 +23,8 @@
 .prose p:has(> img + img):not(:has(> :not(img))) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .prose p:has(> img + img):not(:has(> :not(img))) > img { width: 100% !important; height: auto !important; max-width: 100%; max-height: none; margin: 0; }
 .prose figure { margin: 2em 0; }
+.prose .fig-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.prose .fig-pair > img { width: 100% !important; height: auto !important; max-width: 100%; max-height: none; margin: 0; }
 .prose figcaption { margin-top: 12px; text-align: center; font-size: .86rem; color: var(--ink-3); line-height: 1.6; }
 .prose figcaption code { font-size: .9em; }
 
