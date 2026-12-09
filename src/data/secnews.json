@@ -38,5 +38,10 @@
     "id": "mxemw9qz",
     "createdAt": "2026-12-08T11:46:50Z",
     "text": "원격 접속 도구 TeamViewer의 Remote, Tensor, ONE 클라이언트에서 로그인이나 클릭 없이 네트워크로 코드를 실행할 수 있는 취약점 체인(CVE-2026-125690, CVSS 10.0)이 12월 7일 패치됐다. 아직 악용 정황은 없지만 Windows, macOS, Linux, 모바일까지 영향을 받아 데스크톱은 15.84.7로 바로 업데이트해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2129923347253518435"
+  },
+  {
+    "id": "mxg2c62a",
+    "createdAt": "2026-12-09T11:46:52Z",
+    "text": "Windows 웹 서버 IIS의 기본 설정에서 클래식 ASP.NET(.NET Framework 3.5, 4.6.2~4.8.1) 앱에 HTTP 요청 하나만 보내면 인증 없이 원격 코드를 실행할 수 있는 취약점 NemesIIS(CVE-2026-142748, CVSS 9.8)가 12월 패치로 고쳐졌다. 아직 악용은 없지만 Exchange와 SharePoint도 영향을 받아 바로 패치해야 한다.\nX 링크: https://x.com/hash_kitten/status/2130370721524351417"
   }
 ]
