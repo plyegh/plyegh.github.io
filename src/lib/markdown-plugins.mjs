@@ -36,6 +36,7 @@ function firstElementIndex(parent) {
  *   ![alt](./fig1.png)
  *   _Figure 1. caption_
  * A paragraph holding only an image followed by an emphasis becomes <figure><img><figcaption>.
+ * Two images followed by an emphasis become a side-by-side pair with one caption.
  */
 export const figureCaptions = defineHastPlugin({
   name: 'plyegh-figure-captions',
@@ -43,15 +44,17 @@ export const figureCaptions = defineHastPlugin({
     filter: ['p'],
     visit(node, ctx) {
       const kids = node.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
-      if (kids.length !== 2) return;
-      const [img, em] = kids;
-      if (img.type !== 'element' || img.tagName !== 'img' || em.type !== 'element' || em.tagName !== 'em') return;
-      ctx.replaceNode(node, {
-        type: 'element',
-        tagName: 'figure',
-        properties: {},
-        children: [img, { type: 'element', tagName: 'figcaption', properties: {}, children: em.children }],
-      });
+      const isImg = (n) => n.type === 'element' && n.tagName === 'img';
+      const em = kids.at(-1);
+      if (!em || em.type !== 'element' || em.tagName !== 'em') return;
+      const caption = { type: 'element', tagName: 'figcaption', properties: {}, children: em.children };
+      if (kids.length === 2 && isImg(kids[0])) {
+        ctx.replaceNode(node, { type: 'element', tagName: 'figure', properties: {}, children: [kids[0], caption] });
+      } else if (kids.length === 3 && isImg(kids[0]) && isImg(kids[1])) {
+        // two images on consecutive lines + a caption line: a side-by-side pair with one caption
+        const pair = { type: 'element', tagName: 'div', properties: { className: ['fig-pair'] }, children: [kids[0], kids[1]] };
+        ctx.replaceNode(node, { type: 'element', tagName: 'figure', properties: {}, children: [pair, caption] });
+      }
     },
   },
 });
