@@ -34,3 +34,5 @@ This is a checklist about content, not a template or a visual style. Check which
 10. **Memorable hook**: one short anecdote an interviewer will remember.
 11. **Topic need not match the target job**: the point is the abilities the experience shows. Fit to a company's values only in the closing line or two.
 12. Short participation records (seminars, visits) stay as records; don't inflate them.
+13. **육하원칙 (5W1H)**: a reader should be able to tell who, when, where, what, how and **why** (the purpose behind starting it) from the post. Weave these into the story through the points above; don't add a stiff six-row table or list.
+14. **Order (except Knights Frontier mission posts)**: keep it simple, 결과 → 과정 → 에필로그. Lead with the result, then how it went, then a short epilogue (people met, what comes next). Mission posts follow the mission's own format.
