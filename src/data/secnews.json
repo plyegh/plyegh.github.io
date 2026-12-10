@@ -43,5 +43,10 @@
     "id": "mxg2c62a",
     "createdAt": "2026-12-09T11:46:52Z",
     "text": "Windows 웹 서버 IIS의 기본 설정에서 클래식 ASP.NET(.NET Framework 3.5, 4.6.2~4.8.1) 앱에 HTTP 요청 하나만 보내면 인증 없이 원격 코드를 실행할 수 있는 취약점 NemesIIS(CVE-2026-142748, CVSS 9.8)가 12월 패치로 고쳐졌다. 아직 악용은 없지만 Exchange와 SharePoint도 영향을 받아 바로 패치해야 한다.\nX 링크: https://x.com/hash_kitten/status/2130370721524351417"
+  },
+  {
+    "id": "mxhhu4gr",
+    "createdAt": "2026-12-10T11:48:31Z",
+    "text": "가짜 CAPTCHA로 PowerShell 명령을 붙여 넣게 하는 ClickFix 공격이 정상 AI 코딩 에이전트 OpenCode를 승인 없이 돌려 브라우저 쿠키와 방문 기록을 빼 가고 있다고 Microsoft가 12월 8일 밝혔다. 가짜 PDF Viewer 확장을 심고 매시간 예약 작업으로 다시 깔며, 암호화폐 사용자를 노린다.\nX 링크: https://x.com/TheHackersNews/status/2130977596330651765"
   }
 ]
