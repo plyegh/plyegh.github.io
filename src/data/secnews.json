@@ -53,5 +53,10 @@
     "id": "mxix6zlr",
     "createdAt": "2026-12-11T11:46:11Z",
     "text": "F5 BIG-IP APM에서 VDI 프로필이 설정된 장비라면 인증 없이 원격으로 TMM에 임의 코드를 실행시킬 수 있는 취약점(CVE-2026-145717, CVSS 9.8)이 실제 공격에 악용되고 있어 F5가 핫픽스를 냈고, CISA가 KEV에 추가해 12월 12일까지 패치를 요구했습니다.\nX 링크: https://x.com/TheHackersNews/status/2130912813258551495"
+  },
+  {
+    "id": "mxkcq3nm",
+    "createdAt": "2026-12-12T11:48:43Z",
+    "text": "Fortinet 장비 중앙 관리 솔루션 FortiManager와 FortiAnalyzer(클라우드 포함)의 관리 인터페이스에서 인증 없이 조작한 HTTP 요청만으로 코드나 명령을 실행할 수 있는 취약점(CVE-2026-147577, CVSS 9.6)이 실제 악용돼 CISA KEV에 추가됐다. 8.0.3, 7.6.9 이상으로 올려야 한다.\nX 링크: https://x.com/DarkWebInformer/status/2131100363105222657"
   }
 ]
