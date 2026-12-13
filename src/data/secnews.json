@@ -58,5 +58,10 @@
     "id": "mxkcq3nm",
     "createdAt": "2026-12-12T11:48:43Z",
     "text": "Fortinet 장비 중앙 관리 솔루션 FortiManager와 FortiAnalyzer(클라우드 포함)의 관리 인터페이스에서 인증 없이 조작한 HTTP 요청만으로 코드나 명령을 실행할 수 있는 취약점(CVE-2026-147577, CVSS 9.6)이 실제 악용돼 CISA KEV에 추가됐다. 8.0.3, 7.6.9 이상으로 올려야 한다.\nX 링크: https://x.com/DarkWebInformer/status/2131100363105222657"
+  },
+  {
+    "id": "mxls5wpn",
+    "createdAt": "2026-12-13T11:48:41Z",
+    "text": "IIS에서 ASP.NET Forms 인증과 설정 기반 접근 제한을 쓰는 앱이라면 인증 없이 조작한 요청으로 접근 제한을 우회하고, 설정에 따라 원격 코드까지 실행할 수 있는 취약점(CVE-2026-105519, CVSS 8.1)이 실제 악용돼 Microsoft가 긴급 패치를 냈다. NemesIIS와는 별개라 둘 다 적용해야 하고, CISA KEV 기한은 12월 13일이다.\nX 링크: https://x.com/MsftSecIntel/status/2131109195151786035"
   }
 ]
