@@ -63,5 +63,10 @@
     "id": "mxls5wpn",
     "createdAt": "2026-12-13T11:48:41Z",
     "text": "IIS에서 ASP.NET Forms 인증과 설정 기반 접근 제한을 쓰는 앱이라면 인증 없이 조작한 요청으로 접근 제한을 우회하고, 설정에 따라 원격 코드까지 실행할 수 있는 취약점(CVE-2026-105519, CVSS 8.1)이 실제 악용돼 Microsoft가 긴급 패치를 냈다. NemesIIS와는 별개라 둘 다 적용해야 하고, CISA KEV 기한은 12월 13일이다.\nX 링크: https://x.com/MsftSecIntel/status/2131109195151786035"
+  },
+  {
+    "id": "mxn7l6al",
+    "createdAt": "2026-12-14T11:48:14Z",
+    "text": "프론트엔드 빌드 도구 Vite 개발 서버를 --host로 네트워크에 노출했다면 인증 없이 파일을 읽고 원격 코드를 실행할 수 있는 취약점(CVE-2026-140097, CVSS 9.1)이 실제 악용돼 CISA KEV에 올랐다. Havoc 백도어를 심고 AI API 키와 클라우드 자격 증명을 노리며, 8.3.7 등 패치 버전으로 올려야 한다.\nX 링크: https://x.com/TheHackersNews/status/2131649657474552210"
   }
 ]
