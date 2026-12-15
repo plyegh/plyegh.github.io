@@ -60,5 +60,4 @@ export const TIMELINE: TimelineEntry[] = [
   { id: 'h4ckc0n', date: '2026-11-15', end: '2026-11-16', title: 'h4ckc0n CTF 2026', detail: '팀 참가 · 10위', kind: 'ctf', rank: 10 },
   { id: 'owasp-booth', date: '2026-11-28', title: 'OWASP Korea Day 2026 부스 운영', detail: 'KUCIS 운영진 · 익명 Q&A 부스와 커뮤니티 세션 운영', kind: 'activity' },
   { id: 'n0v4ctf', date: '2026-11-28', end: '2026-11-29', title: 'N0v4CTF 2026', detail: '나이츠 프론티어 연합팀 CaffeineAddiction · 269팀 중 1위', kind: 'ctf', rank: 1 },
-  { id: 'aisw-2026', date: '2026-12-10', title: '2026 AI·SW 창의융합 프로젝트 경진대회 (우석대학교)', detail: '대상 · 상금 50만 원 · 1인 팀 @P5영원하리, 우석 전주캠퍼스 3D 안내 웹', kind: 'award' },
 ];
