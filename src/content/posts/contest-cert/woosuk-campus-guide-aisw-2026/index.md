@@ -13,6 +13,9 @@ docs:
 
 ## 결과
 
+![시상식에서 박노준 총장님과 상장을 들고 찍은 사진](./00-ceremony.webp)
+_시상식에서 박노준 총장님과 (왼쪽이 나, 사진: 우석대학교 홈페이지)_
+
 ![2026 AI·SW 창의융합 프로젝트 경진대회 대상 상장](./00-certificate.webp)
 ![2026 AI·SW 창의융합 프로젝트 경진대회 수상자 명단](./00-winners.webp)
 _대상 상장(상장 번호는 가림)과 교양교육지원센터가 공지한 수상자 명단_
@@ -106,6 +109,6 @@ Docker로 실행한 화면을 직접 녹화했다. 아래 영상은 소리를 �
 ## 참고 자료
 
 - [GitHub: plyegh/woosuk_3D_Building](https://github.com/plyegh/woosuk_3D_Building) (공개 저장소, All Rights Reserved)
-- [우석대학교: ‘제15회 우석글쓰기대회’ 및 ‘AI·SW 창의융합 프로젝트 경진대회’ 시상식 개최](https://share.google/LJvQ0v72iZOrcAY1N)
+- [우석대학교: ‘제15회 우석글쓰기대회’ 및 ‘AI·SW 창의융합 프로젝트 경진대회’ 시상식 개최](https://www.woosuk.ac.kr/main/?menu=187&mode=view&no=364667)
 - [우석대학교 홈페이지 캠퍼스 전체 보기](https://www.woosuk.ac.kr/main/?menu=74)
 - [우석대학교 진천캠퍼스 건물 안내 (360° PVR 보기)](https://jc.woosuk.ac.kr/main/?menu=347)
