@@ -18,6 +18,7 @@
 .dot-blue { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .dot-red { background: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 14%, transparent); }
 .dot-purple { background: #B197FC; box-shadow: 0 0 0 4px rgba(177,151,252,.14); }
+.dot-gold { background: #E8B931; box-shadow: 0 0 0 4px rgba(232,185,49,.16); }
 .sec-count { font: 500 .78rem var(--mono); color: var(--ink-3); }
 .about-section > summary .sec-count { margin-left: auto; }
 .chev { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; }
