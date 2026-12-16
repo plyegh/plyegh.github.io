@@ -73,5 +73,10 @@
     "id": "mxon131n",
     "createdAt": "2026-12-15T11:48:17Z",
     "text": "Palo Alto Networks PAN-OS 방화벽과 Panorama에서 SAML 인증을 켜 둔 경우 인증 없이 조작한 SAML 응답만으로 장비를 멈추거나 내부 서비스로 요청을 보낼 수 있는 취약점(CVE-2026-0342, CVSS 8.3)이 실제 악용돼 CISA KEV에 올랐다. 반복 공격 시 유지보수 모드로 재부팅되며, 기한은 12월 24일이다.\nX 링크: https://x.com/BleepinComputer/status/2131156486613025229"
+  },
+  {
+    "id": "mxq2hg73",
+    "createdAt": "2026-12-16T11:48:41Z",
+    "text": "Oracle Database 19c, 21c, 23ai에서 계정 없이 리스너 포트(기본 TCP 1521)로 조작한 요청을 보내 OS 명령을 실행할 수 있는 취약점 Oracle24Shell(CVE-2026-127507, CVSS 9.8)이 12월 15일 패치됐다. 2002년 9.2 때부터 24년간 숨어 있던 버그로, 아직 악용 정황은 없다.\nX 링크: https://x.com/TheHackersNews/status/2133087063637438650"
   }
 ]
