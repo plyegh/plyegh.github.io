@@ -5,7 +5,7 @@ export const ABOUT_INTRO = '네트워크, 클라우드 인프라 & 보안에 관
 // rank: final placement. 1–20 → shown under CTF "Top 20"; set it on good results.
 // omit (or >20) → "Below 20 · Unplaced".
 type Item = { name: string; detail?: string; date?: string; rank?: number };
-type Section = { title: string; dot: 'green' | 'amber' | 'blue' | 'red' | 'purple'; items: Item[] };
+type Section = { title: string; dot: 'green' | 'amber' | 'blue' | 'red' | 'purple' | 'gold'; items: Item[] };
 
 export const TOP_RANK = 20;
 
@@ -34,7 +34,9 @@ export const ABOUT: Section[] = [
     items: [
       { name: 'CODEGATE 2026 정보보안 부스 운영', detail: '부스 운영 · 학장님 인증서 수여', date: '2026.07' },
       { name: 'KUCIS 권역별 세미나 참여 및 진행', detail: '호남(기획 · 포스터 · 연사 섭외), 영남 · 충청 · 서경강 참여', date: '2026.08 ~ 2026.11' },
+      { name: '2026 부산 사이버보안 콘퍼런스', detail: '부스 운영', date: '2026.11' },
       { name: '2026 KUCIS OSINT 동아리 대항전', detail: 'KUCIS 소속 동아리 대상 온라인 OSINT 대항전 진행', date: '2026.11' },
+      { name: 'OWASP Korea Day 2026 부스 운영', detail: 'KUCIS 운영진 · 익명 Q&A 부스와 커뮤니티 세션 운영', date: '2026.11' },
     ],
   },
   {
@@ -52,10 +54,21 @@ export const ABOUT: Section[] = [
     ],
   },
   {
+    title: 'Awards',
+    dot: 'gold',
+    items: [
+      { name: '2026 AI·SW 창의융합 프로젝트 경진대회 (우석대학교)', detail: '대상 · 상금 50만 원 · 1인 팀, 우석 전주캠퍼스 3D 안내 웹', date: '2026.12' },
+    ],
+  },
+  {
     title: 'Certifications',
     dot: 'purple',
     items: [
+      { name: 'MOS Word 2016 Expert', detail: 'Microsoft Office Specialist · YBM IT 시행', date: '2026.04.27' },
+      { name: 'MOS Access 2016', detail: 'Microsoft Office Specialist · YBM IT 시행', date: '2026.06.15' },
       { name: '네트워크관리사 2급', detail: '한국정보통신자격협회 · 필기/실기 취득', date: '2026.06.23' },
+      { name: 'MOS Excel Expert (Microsoft 365)', detail: 'Microsoft Office Specialist · YBM IT 시행', date: '2026.11.16' },
+      { name: 'DATA 2급 (Excel)', detail: 'YBM IT 데이터분석기술평가 · 750점 합격', date: '2026.12.14' },
     ],
   },
 ];
