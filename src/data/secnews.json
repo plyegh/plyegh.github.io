@@ -83,5 +83,10 @@
     "id": "mxrhx4y3",
     "createdAt": "2026-12-17T11:48:33Z",
     "text": "Windows HTTP.sys에서 인증 없이 HTTP/2 요청만으로 IIS 서버 메모리 속 web.config와 비밀번호 등을 빼내고, 설정에 따라 원격 코드 실행까지 가능한 취약점 IIS2Bleed(CVE-2026-145705, CVSS 7.5)가 실제 악용돼 12월 16일 CISA KEV에 올랐다. 12월 8일 Windows 업데이트로 고쳐졌고 NemesIIS 패치와는 별개다.\nX 링크: https://x.com/DailyDarkWeb/status/2133333761890623875"
+  },
+  {
+    "id": "mxsxcojj",
+    "createdAt": "2026-12-18T11:48:19Z",
+    "text": "Cisco 방화벽 ASA와 FTD에서 SSL VPN이나 IKEv2 원격 접속 VPN을 켠 장비라면 인증 없이 조작한 HTTP 요청만으로 VPN 웹 서버에 root 권한 원격 코드를 실행할 수 있는 취약점(CVE-2026-131524, CVSS 10.0)이 실제 악용되고 있다고 Cisco가 12월 16일 밝혔다. 우회책은 없어 패치가 필요하다.\nX 링크: https://x.com/rapid7/status/2133261759343386713"
   }
 ]
