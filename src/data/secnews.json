@@ -93,5 +93,10 @@
     "id": "mxucsnqg",
     "createdAt": "2026-12-19T11:48:25Z",
     "text": "메일 보안 장비 Barracuda Email Security Gateway(ESG)에서 인증 없이 메일 메타데이터에 넣은 명령을 root로 실행할 수 있는 취약점(CVE-2026-151754, CVSS 9.2)이 실제 악용돼 12월 17일 CISA KEV에 올랐다. 공격자는 지속용 파일을 심고 로그를 지웠으며, 패치 BNSF-40690을 깔아도 침해 흔적은 따로 점검해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2133482041815757184"
+  },
+  {
+    "id": "mxvs9e8f",
+    "createdAt": "2026-12-20T11:49:06Z",
+    "text": "가상화 관리 서버 VMware vCenter Server의 SSO 기반 vmdir 서비스에서 네트워크 접근만으로 인증 없이 로그인을 우회할 수 있는 취약점(CVE-2026-123903, CVSS 9.8)이 실제 악용돼 CISA KEV에 올랐다. 우회책이 없어 8.0 U3m, 9.0.2.0300, 9.1.2 등으로 패치해야 한다.\nX 링크: https://x.com/The_Cyber_News/status/2133027995451555932"
   }
 ]
