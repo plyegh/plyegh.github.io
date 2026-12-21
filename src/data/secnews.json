@@ -98,5 +98,10 @@
     "id": "mxvs9e8f",
     "createdAt": "2026-12-20T11:49:06Z",
     "text": "가상화 관리 서버 VMware vCenter Server의 SSO 기반 vmdir 서비스에서 네트워크 접근만으로 인증 없이 로그인을 우회할 수 있는 취약점(CVE-2026-123903, CVSS 9.8)이 실제 악용돼 CISA KEV에 올랐다. 우회책이 없어 8.0 U3m, 9.0.2.0300, 9.1.2 등으로 패치해야 한다.\nX 링크: https://x.com/The_Cyber_News/status/2133027995451555932"
+  },
+  {
+    "id": "mxx7pxep",
+    "createdAt": "2026-12-21T11:49:38Z",
+    "text": "SaaS ServiceNow AI Platform에서 인증 없이 스크립트 샌드박스를 벗어나 인스턴스에 임의 코드를 실행할 수 있는 취약점(CVE-2026-138442, CVSS 9.3)이 패치 전 제한적으로 악용됐다고 ServiceNow가 12월 17일 밝혔다. 호스팅 인스턴스는 이미 패치됐고, 자체 호스팅 고객은 Zurich, Australia, Brazil 패치를 적용해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2133804460736741415"
   }
 ]
