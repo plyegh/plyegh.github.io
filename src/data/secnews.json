@@ -103,5 +103,10 @@
     "id": "mxx7pxep",
     "createdAt": "2026-12-21T11:49:38Z",
     "text": "SaaS ServiceNow AI Platform에서 인증 없이 스크립트 샌드박스를 벗어나 인스턴스에 임의 코드를 실행할 수 있는 취약점(CVE-2026-138442, CVSS 9.3)이 패치 전 제한적으로 악용됐다고 ServiceNow가 12월 17일 밝혔다. 호스팅 인스턴스는 이미 패치됐고, 자체 호스팅 고객은 Zurich, Australia, Brazil 패치를 적용해야 한다.\nX 링크: https://x.com/TheHackersNews/status/2133804460736741415"
+  },
+  {
+    "id": "mxyn4mnh",
+    "createdAt": "2026-12-22T11:48:44Z",
+    "text": "Ivanti의 IT 서비스 관리(ITSM) 클라우드가 AI 침투 테스트 프레임워크 ARTEX를 쓴 공격을 받아 Ivanti가 12월 21일 모든 ITSM 클라우드 환경을 내렸다. 공격자는 훔친 연동 자격 증명으로 고객 Microsoft Entra ID 테넌트에 접속해 메일함을 뒤졌고, 제로데이는 아닌 것으로 보이며 복구 일정은 없다.\nX 링크: https://x.com/TheHackersNews/status/2135086657510781027"
   }
 ]
