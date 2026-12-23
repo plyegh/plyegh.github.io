@@ -108,5 +108,10 @@
     "id": "mxyn4mnh",
     "createdAt": "2026-12-22T11:48:44Z",
     "text": "Ivanti의 IT 서비스 관리(ITSM) 클라우드가 AI 침투 테스트 프레임워크 ARTEX를 쓴 공격을 받아 Ivanti가 12월 21일 모든 ITSM 클라우드 환경을 내렸다. 공격자는 훔친 연동 자격 증명으로 고객 Microsoft Entra ID 테넌트에 접속해 메일함을 뒤졌고, 제로데이는 아닌 것으로 보이며 복구 일정은 없다.\nX 링크: https://x.com/TheHackersNews/status/2135086657510781027"
+  },
+  {
+    "id": "my02ls9v",
+    "createdAt": "2026-12-23T11:49:45Z",
+    "text": "Apple이 12월 21일 iOS와 iPadOS 27.3.1을 내고, 백업 기능 MobileBackup이 조작된 SQLite DB를 처리할 때 임의 코드가 실행되는 제로데이(CVE-2026-145459, CVSS 7.0)를 고쳤다. 특정 인물을 노린 매우 정교한 공격에 악용됐을 수 있다고 밝혔고, CISA가 12월 22일 KEV에 추가했다.\nX 링크: https://x.com/i/trending/2135538414329921701"
   }
 ]
