@@ -113,5 +113,10 @@
     "id": "my02ls9v",
     "createdAt": "2026-12-23T11:49:45Z",
     "text": "Apple이 12월 21일 iOS와 iPadOS 27.3.1을 내고, 백업 기능 MobileBackup이 조작된 SQLite DB를 처리할 때 임의 코드가 실행되는 제로데이(CVE-2026-145459, CVSS 7.0)를 고쳤다. 특정 인물을 노린 매우 정교한 공격에 악용됐을 수 있다고 밝혔고, CISA가 12월 22일 KEV에 추가했다.\nX 링크: https://x.com/i/trending/2135538414329921701"
+  },
+  {
+    "id": "my1i1t5x",
+    "createdAt": "2026-12-24T11:49:53Z",
+    "text": "AI 코딩 에이전트용 스킬 공유 사이트 skills.sh(Vercel 운영)에 유명 스킬을 사칭한 악성 스킬 약 1만 개가 올라와 인기 순위까지 차지했다. JFrog가 LeaderboardCoup이라 이름 붙인 공격으로, 에이전트가 설치 중 스크립트를 실행하면 Windows에서 브라우저 비밀번호와 쿠키, 암호화폐 지갑을 빼 간다.\nX 링크: https://x.com/JFrogSecurity/status/2134977174453014851"
   }
 ]
