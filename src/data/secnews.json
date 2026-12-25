@@ -118,5 +118,10 @@
     "id": "my1i1t5x",
     "createdAt": "2026-12-24T11:49:53Z",
     "text": "AI 코딩 에이전트용 스킬 공유 사이트 skills.sh(Vercel 운영)에 유명 스킬을 사칭한 악성 스킬 약 1만 개가 올라와 인기 순위까지 차지했다. JFrog가 LeaderboardCoup이라 이름 붙인 공격으로, 에이전트가 설치 중 스크립트를 실행하면 Windows에서 브라우저 비밀번호와 쿠키, 암호화폐 지갑을 빼 간다.\nX 링크: https://x.com/JFrogSecurity/status/2134977174453014851"
+  },
+  {
+    "id": "my2xf18m",
+    "createdAt": "2026-12-25T11:47:50Z",
+    "text": "보안 기업 Trellix의 EDR 관리 장비 HX Console 10.0.5 이하에서 로그인 없이 서버에 명령을 실행할 수 있는 취약점(CVE-2026-13403, CVSS 10.0)이 다른 치명적 취약점 2개와 함께 실제 공격에 악용됐다. 인터넷에 노출된 장비를 통째로 뺏길 수 있어, 버전에 맞는 Security Content 업데이트와 침해 점검이 필요하다.\nX 링크: https://x.com/DailyDarkWeb/status/2132694436131827825"
   }
 ]
