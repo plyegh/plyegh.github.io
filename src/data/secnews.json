@@ -123,5 +123,10 @@
     "id": "my2xf18m",
     "createdAt": "2026-12-25T11:47:50Z",
     "text": "보안 기업 Trellix의 EDR 관리 장비 HX Console 10.0.5 이하에서 로그인 없이 서버에 명령을 실행할 수 있는 취약점(CVE-2026-13403, CVSS 10.0)이 다른 치명적 취약점 2개와 함께 실제 공격에 악용됐다. 인터넷에 노출된 장비를 통째로 뺏길 수 있어, 버전에 맞는 Security Content 업데이트와 침해 점검이 필요하다.\nX 링크: https://x.com/DailyDarkWeb/status/2132694436131827825"
+  },
+  {
+    "id": "my4cuwqx",
+    "createdAt": "2026-12-26T11:47:51Z",
+    "text": "리눅스 예약 작업 패키지 anacron(2.3-46~2.3-53)에 로컬 사용자가 root 권한으로 코드를 실행할 수 있는 백도어(CVE-2026-159651, CVSS 7.0)가 1년간 숨어 있던 것을 Google이 찾아 12월 24일 공개했다. Ubuntu 26.10, Debian 테스트판, Kali가 영향을 받고, Debian 안정판과 Ubuntu LTS는 해당되지 않는다.\nX 링크: https://x.com/DailyDarkWeb/status/2136312384457212308"
   }
 ]
