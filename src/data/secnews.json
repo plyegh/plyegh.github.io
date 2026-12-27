@@ -128,5 +128,10 @@
     "id": "my4cuwqx",
     "createdAt": "2026-12-26T11:47:51Z",
     "text": "리눅스 예약 작업 패키지 anacron(2.3-46~2.3-53)에 로컬 사용자가 root 권한으로 코드를 실행할 수 있는 백도어(CVE-2026-159651, CVSS 7.0)가 1년간 숨어 있던 것을 Google이 찾아 12월 24일 공개했다. Ubuntu 26.10, Debian 테스트판, Kali가 영향을 받고, Debian 안정판과 Ubuntu LTS는 해당되지 않는다.\nX 링크: https://x.com/DailyDarkWeb/status/2136312384457212308"
+  },
+  {
+    "id": "my5sasuo",
+    "createdAt": "2026-12-27T11:47:53Z",
+    "text": "인쇄 관리 서버 PaperCut NG와 MF에서 인터넷에 노출된 서버를 노린 제로데이 공격이 진행 중이다. AI로 만든 여러 단계 공격이 취약점 여러 개를 엮어 쓰며, CVE와 CVSS는 아직 공개되지 않았다. 패치 26.0.8과 25.0.15는 한국 시간 12월 29일 오전 8시에 나올 예정이라, 그때까지 외부 접속을 막아야 한다.\nX 링크: https://x.com/TheHackersNews/status/2136173117496287604"
   }
 ]
